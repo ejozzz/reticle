@@ -1,0 +1,45 @@
+name: 'Reticle Optical UI Audit'
+description: 'Run deterministic DOM geometry, OKLCH craft, accessibility, mobile 390px, and interactive modal audits in CI.'
+inputs:
+  url:
+    description: 'Target URL to audit (e.g. http://127.0.0.1:4173)'
+    required: true
+  genome:
+    description: 'Design Genome ID or auto'
+    required: false
+    default: 'auto'
+  min-score:
+    description: 'Minimum passing score (0..100)'
+    required: false
+    default: '85'
+  probe-states:
+    description: 'Automatically probe safe modals/tabs and verify Escape closes dialogs'
+    required: false
+    default: 'true'
+  out-dir:
+    description: 'Output directory for screenshots and HTML report'
+    required: false
+    default: '.reticle/reports'
+runs:
+  using: 'composite'
+  steps:
+    - name: Run Reticle audit
+      shell: bash
+      run: |
+        PROBE_FLAG=""
+        if [ "${{ inputs.probe-states }}" = "true" ]; then
+          PROBE_FLAG="--probe-states"
+        fi
+        npx reticle-ui audit "${{ inputs.url }}" \
+          --genome "${{ inputs.genome }}" \
+          --min-score "${{ inputs.min-score }}" \
+          --out "${{ inputs.out-dir }}" \
+          $PROBE_FLAG \
+          --format markdown > reticle-summary.md
+        cat reticle-summary.md >> "$GITHUB_STEP_SUMMARY"
+    - name: Upload Reticle HTML Report & Overlays
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: reticle-optical-report
+        path: ${{ inputs.out-dir }}

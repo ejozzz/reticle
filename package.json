@@ -1,0 +1,71 @@
+{
+  "name": "reticle-ui",
+  "version": "0.3.0",
+  "description": "Optical DOM geometry, OKLCH craft linter, and Playwright visual taste auditor that stops coding agents from shipping AI slop.",
+  "license": "MIT",
+  "homepage": "https://github.com/ejozzz/reticle#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ejozzz/reticle.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ejozzz/reticle/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "reticle": "./dist/cli/index.js",
+    "reticle-ui": "./dist/cli/index.js",
+    "reticle-mcp": "./dist/mcp/server.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "assets",
+    "README.md",
+    "ARCHITECTURE.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "bench": "node dist/cli/index.js bench",
+    "reticle": "node dist/cli/index.js",
+    "mcp": "node dist/mcp/server.js"
+  },
+  "keywords": [
+    "ui-audit",
+    "design-intelligence",
+    "agent-skills",
+    "mcp",
+    "playwright",
+    "oklch",
+    "anti-slop",
+    "visual-testing",
+    "frontend-craft",
+    "claude-code",
+    "cursor",
+    "gemini-cli"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "commander": "^13.1.0",
+    "playwright": "^1.51.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}
