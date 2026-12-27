@@ -15,9 +15,9 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "reticle": "./dist/cli/index.js",
-    "reticle-ui": "./dist/cli/index.js",
-    "reticle-mcp": "./dist/mcp/server.js"
+    "reticle": "dist/cli/index.js",
+    "reticle-ui": "dist/cli/index.js",
+    "reticle-mcp": "dist/mcp/server.js"
   },
   "files": [
     "dist",
@@ -36,6 +36,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prepublishOnly": "npm run typecheck && npm run build",
     "test": "vitest run",
     "test:watch": "vitest",
     "bench": "node dist/cli/index.js bench",

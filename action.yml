@@ -1,5 +1,9 @@
 name: 'Reticle Optical UI Audit'
 description: 'Run deterministic DOM geometry, OKLCH craft, accessibility, mobile 390px, and interactive modal audits in CI.'
+author: 'ejozzz'
+branding:
+  icon: 'crosshair'
+  color: 'green'
 inputs:
   url:
     description: 'Target URL to audit (e.g. http://127.0.0.1:4173)'
@@ -23,19 +27,27 @@ inputs:
 runs:
   using: 'composite'
   steps:
+    - name: Setup Reticle runtime
+      shell: bash
+      run: |
+        cd "${{ github.action_path }}"
+        npm ci --ignore-scripts
+        npm run build
+        npx playwright install --with-deps chromium
     - name: Run Reticle audit
       shell: bash
       run: |
+        set -o pipefail
         PROBE_FLAG=""
         if [ "${{ inputs.probe-states }}" = "true" ]; then
           PROBE_FLAG="--probe-states"
         fi
-        npx reticle-ui audit "${{ inputs.url }}" \
+        node "${{ github.action_path }}/dist/cli/index.js" audit "${{ inputs.url }}" \
           --genome "${{ inputs.genome }}" \
           --min-score "${{ inputs.min-score }}" \
           --out "${{ inputs.out-dir }}" \
           $PROBE_FLAG \
-          --format markdown > reticle-summary.md
+          --format markdown | tee reticle-summary.md
         cat reticle-summary.md >> "$GITHUB_STEP_SUMMARY"
     - name: Upload Reticle HTML Report & Overlays
       if: always()
