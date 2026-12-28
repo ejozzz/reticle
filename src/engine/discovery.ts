@@ -3,7 +3,7 @@ import http from 'node:http';
 import path from 'node:path';
 import type { ReticleConfig } from '../core/types.js';
 
-export const COMMON_DEV_PORTS = [5173, 3000, 5174, 5190, 4173, 4321, 8080, 8000, 3001, 4200];
+export const COMMON_DEV_PORTS = [5173, 3000, 4200, 5174, 4173, 4321, 3001, 5175, 5190];
 
 export interface DiscoveredServer {
   url: string;
@@ -74,6 +74,6 @@ export async function discoverLocalDevServer(
   }
 
   throw new Error(
-    `No running local app detected (checked ports ${ports.join(', ')}). Start your dev server first or pass a URL directly (e.g. "reticle http://localhost:3000").`
+    `No running local frontend detected (checked ports ${ports.join(', ')}). Start your frontend dev server first or pass a URL directly (e.g. "reticle http://localhost:5173" or "reticle http://localhost:8080").`
   );
 }

@@ -1,6 +1,6 @@
 {
   "name": "reticle-ui",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Optical DOM geometry, OKLCH craft linter, and Playwright visual taste auditor that stops coding agents from shipping AI slop.",
   "license": "MIT",
   "homepage": "https://github.com/ejozzz/reticle#readme",

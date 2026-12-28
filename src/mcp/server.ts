@@ -25,7 +25,7 @@ interface JsonRpcRequest {
 
 const SERVER_INFO = {
   name: 'reticle-mcp',
-  version: '0.3.0'
+  version: '0.3.1'
 };
 
 const TOOLS = [

@@ -583,7 +583,7 @@ export async function runLiveAudit(options: RunAuditOptions = {}): Promise<Audit
   }
 
   const report: AuditReport = {
-    version: '0.3.0',
+    version: '0.3.1',
     generatedAt: new Date().toISOString(),
     genome,
     genomeSelectionReason,

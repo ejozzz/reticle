@@ -57,7 +57,7 @@ const program = new Command();
 program
   .name('reticle')
   .description('Zero-config optical DOM geometry, OKLCH craft linter, and Playwright visual taste auditor.')
-  .version('0.3.0');
+  .version('0.3.1');
 
 program
   .command('audit', { isDefault: true })
