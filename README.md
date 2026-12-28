@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <code>npx reticle-ui</code>
+  <code>npx -y reticle-ui</code>
 </p>
 
 ---
@@ -37,42 +37,57 @@ Prompting a coding agent to *"make it clean, modern, and production-grade"* rout
 
 ## Quick Start
 
-### Install & Build From Source
+### Install & Run via npm (Recommended)
 
 ```bash
-git clone https://github.com/ejozzz/reticle.git
-cd reticle
-npm install
-npm run build
+# Run directly with zero install (auto-detects local dev server & Design Genome)
+npx -y reticle-ui
+
+# Or install globally so `reticle` and `reticle-mcp` are always on PATH
+npm install -g reticle-ui
+
+# Or add as a project devDependency
+npm install -D reticle-ui
 ```
 
 > Reticle auto-detects installed system **Edge** or **Chrome** if Playwright's bundled Chromium isn't installed yet (`npx playwright install chromium` installs Chromium explicitly).
 
 ### Everyday Usage
 
+> If installed globally with `npm install -g reticle-ui`, replace `npx -y reticle-ui` with `reticle`.
+
 ```bash
 # Zero-config: auto-detects running local dev server & Design Genome, captures overlays + fuzz + latch
-npx reticle
+npx -y reticle-ui
 
 # Recommend the best Human-Taste Design Genome for a new app prompt
-npx reticle pick "restaurant counter POS ordering app"
+npx -y reticle-ui pick "restaurant counter POS ordering app"
 
 # Print ready-to-paste OKLCH starter tokens for any genome
-npx reticle tokens --genome warm-hospitality
+npx -y reticle-ui tokens --genome warm-hospitality
 
 # Automatically discover & audit safe modals/tabs and verify Escape closes dialogs
-npx reticle http://localhost:5190 --probe-states --open
+npx -y reticle-ui http://localhost:5190 --probe-states --open
 
 # Live watch mode: re-audit automatically on file save (600ms debounce)
-npx reticle watch http://localhost:5190
+npx -y reticle-ui watch http://localhost:5190
 
 # Full multi-route audit with declarative click journeys & reference pixel diffing
-npx reticle http://localhost:5190 \
+npx -y reticle-ui http://localhost:5190 \
   --routes /,/settings,/analytics \
   --genome telemetry-dark \
   --journey ./journey.json \
   --reference-dir ./refs \
   --out .reticle/reports
+```
+
+### Build From Source (Contributors)
+
+```bash
+git clone https://github.com/ejozzz/reticle.git
+cd reticle
+npm install
+npm run build
 ```
 
 ---
@@ -191,18 +206,20 @@ Place gold-standard PNGs inside `./refs/` named after each route slug (e.g. `ind
 
 ## AI Coding Agent & MCP Integration
 
-Connect Reticle's zero-dependency stdio MCP server (`reticle-mcp`) to Claude Code, Cursor, Antigravity, or Gemini CLI:
+Connect Reticle's zero-dependency stdio MCP server (`reticle-mcp`) to Claude Code, Cursor, Antigravity, or Gemini CLI with zero clone required:
 
 ```json
 {
   "mcpServers": {
     "reticle": {
-      "command": "node",
-      "args": ["./dist/mcp/server.js"]
+      "command": "npx",
+      "args": ["-y", "-p", "reticle-ui", "reticle-mcp"]
     }
   }
 }
 ```
+
+> Alternatively, if installed globally (`npm install -g reticle-ui`), use `"command": "reticle-mcp"` directly. For a local source checkout, use `"command": "node", "args": ["./dist/mcp/server.js"]`.
 
 ### Exposed MCP Tools (7)
 
